@@ -1,0 +1,147 @@
+# kelp-stake — updated this like 4 times tonight, Reza keep adding new tools
+# last real cleanup: sometime in february i think
+
+# python nonsense
+__pycache__/
+*.py[cod]
+*.pyo
+*.pyd
+.Python
+*.egg
+*.egg-info/
+dist/
+build/
+eggs/
+parts/
+var/
+sdist/
+wheels/
+pip-wheel-metadata/
+share/python-wheels/
+.installed.cfg
+lib/
+lib64/
+MANIFEST
+
+# virtual envs — whoever named theirs "env2_FINAL" you know who you are
+.venv/
+venv/
+venv_old/
+env/
+env2/
+env2_FINAL/
+ENV/
+.env
+.env.local
+.env.staging
+.env.production
+.env.reza
+# TODO: add .env.fatima once she stops hardcoding things directly in the config
+
+# secrets / keys / things that should NOT be here but somehow always end up here
+# CR-2291: rotate the stripe key that got committed in feb, still blocked on Dmitri
+secrets.json
+secrets.yaml
+secrets.local.*
+*.pem
+*.p12
+*.key
+*.crt
+credentials.json
+service_account*.json
+gcp_key*.json
+firebase_*.json
+# non voglio vedere questo mai più in git, per favore
+.aws/
+.gcloud/
+
+# tidal cache dumps — these get HUGE, the one from march was 4.8gb, never again
+# see JIRA-8827 for context on why we even have local cache now
+tidal_cache/
+.tidal_cache/
+tide_data_local/
+*.tidal.dump
+*.tide.bin
+cache/
+.cache/
+tmp_tidal/
+scratch/
+data/raw/
+data/processed/
+# 절대로 이거 커밋하지 마세요
+*.cache.json
+
+# logs
+*.log
+logs/
+log/
+npm-debug.log*
+yarn-debug.log*
+
+# database / local state
+*.sqlite
+*.sqlite3
+*.db
+local.db
+kelp_local.db
+# why does dev always use postgres but everyone runs sqlite locally, make it make sense
+
+# node (we have that one dashboard thing, don't ask)
+node_modules/
+.npm/
+.yarn/
+package-lock.json
+# actually maybe don't ignore package-lock... TODO: ask Marcus before next deploy
+
+# coverage / test artifacts
+.coverage
+htmlcov/
+.tox/
+.pytest_cache/
+coverage.xml
+*.cover
+.hypothesis/
+test_outputs/
+
+# IDE junk
+.idea/
+.vscode/
+*.swp
+*.swo
+*~
+.DS_Store
+Thumbs.db
+# если у тебя есть .DS_Store в репо ты монстр
+
+# jupyter — local analysis notebooks, not for prod
+.ipynb_checkpoints/
+*.ipynb
+# except the demo one, but that lives in /notebooks/public/ so it's fine
+
+# mypy / type checking
+.mypy_cache/
+.dmypy.json
+dmypy.json
+
+# build artifacts
+*.so
+*.dylib
+*.dll
+*.class
+*.o
+*.a
+dist-packages/
+
+# docker local overrides
+docker-compose.override.yml
+.dockerenv
+
+# misc stuff i keep forgetting
+*.bak
+*.orig
+*.tmp
+nohup.out
+.terraform/
+*.tfstate
+*.tfstate.backup
+# TODO: move terraform state to remote — this is embarrassing (#441)
